@@ -1,0 +1,128 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div>
+    <h1>Ex_01: Custo de um carro novo ao consumidor</h1> <!--h1 Indicar o Titulo -->
+
+    <p>
+        1) O custo de um carro novo ao consumidor é a soma do custo de fábrica com uma
+        porcentagem do distribuidor e dos impostos (aplicados ao custo de fábrica).
+        Supondo que o percentual do distribuidor seja de 28% e os impostos de 45%,
+        escreva um algoritmo para ler o custo de fábrica de um carro, calcular e escrever
+        o custo final ao consumidor.
+    </p>
+    <br />
+
+    @{
+        <!--Ao contrário do tipo “int” que representa números inteiros, o "double" é
+        utilizado para representar números reais, que podem ter casas decimais.
+        Por exemplo, se quisermos armazenar o valor 3.14, utilizamos o tipo "double".-->
+        double CustoFabricante = 100;
+        double PorcentagemDistribuidor = CustoFabricante * 0.28;
+        double Impostos = CustoFabricante * 0.45;
+
+        <p>
+            Custo final ao consumidor:
+            @(CustoFabricante + PorcentagemDistribuidor + Impostos)
+        </p>
+    }
+
+</div>
+<hr />
+
+<div>
+    <h1>Ex_02: Jornada de trabalho semanal de um funcionário</h1>
+    <p>
+        2) A jornada de trabalho semanal de um funcionário é de 40 horas. O funcionário que trabalha mais
+        de 40 horas receberá hora extra, cujo cálculo é o valor da hora regular com um acréscimo de 50%.
+        Escreva um algoritmo que leia o número de horas trabalhadas em um mês, o salário por hora e escreva
+        o salário total do funcionário, que deverá ser acrescido das horas extras, caso tenha sido trabalhado
+        (considere que o mês possui 4 semanas exatas).
+    </p>
+    <br />
+
+    @{
+        double[] HorasTrabalhadas = { 40, 41, 42, 43, 44, };
+        <!--30 é um numero aleatório pois não tenho valor exato-->
+        double SalarioHora = 30;
+        double SalarioHoraExtra = SalarioHora * 1.5;
+        <!-- 1.5 equivale a Um sálario hora + 50% do sálario hora,(Salario hora de R$:30 equivalente a 50% de
+        R$:30 que é R$: 15-->
+        double SalarioTotal = 0;
+        @foreach (int HorasNaSemana in HorasTrabalhadas)
+        {
+            if (HorasNaSemana <= 40) SalarioTotal += HorasNaSemana * SalarioHora;
+            else SalarioTotal += 40 * SalarioHora + ((HorasNaSemana - 40) * SalarioHoraExtra);
+        }
+        <p>Salario Total, incluindo Horas Extras : @SalarioTotal</p>
+    }
+
+</div>
+<hr />
+
+<div>
+    <h1>Ex_03: Ler numero da conta do cliente</h1>
+    <p>
+        3) Faça um algoritmo para ler: número da conta do cliente, saldo, débito e crédito.
+        Após, calcular e escrever o saldo atual (saldo atual = saldo - débito + crédito).
+        Também teste se o saldo atual for maior ou igual a zero escrever a mensagem
+        'Saldo Positivo', senão escrever a mensagem 'Saldo Negativo'.
+    </p>
+
+    @{
+        int ContaCliente = 123456789;
+        double Saldo = 500;
+        double Debito = 100;
+        double Credito = 250;
+        double SaldoAtual = Saldo - Debito + Credito;
+
+        <p>ContaCliente : @ContaCliente</p>
+        <p>Saldo Atual : @SaldoAtual</p>
+
+        @if (SaldoAtual >= 0)
+        {
+            <p>Saldo Positivo</p>
+        }
+        else
+        {
+            <p>Saldo Negativo</p>
+        }
+    }
+    <br />
+
+</div>
+<hr />
+
+<div>
+    <h1>Ex_04: Numeros de Maçãs compradas</h1>
+    <p>
+        4)As maçãs custam R$ 1,30 cada se forem compradas menos de uma dúzia, e R$ 1,00 se forem
+        compradas pelo menos 12. Escreva um programa que leia o número de maçãs compradas, calcule e
+        escreva o custo total da compra.
+    </p>
+    <br />
+
+    @{
+        int MaçãsCompradas = 9;
+        double ValorMaçãsUnidade = 1.30;
+        double ValorMaçãsDuzia = 1.00;
+        double CustoTotaldaCompra = 0;
+        <p>Numero de Maçãs Compradas : @MaçãsCompradas</p>
+
+        @if (MaçãsCompradas <= 12) CustoTotaldaCompra += MaçãsCompradas * ValorMaçãsUnidade;
+        else CustoTotaldaCompra = MaçãsCompradas * ValorMaçãsDuzia;
+
+        {
+            <p>Custo Total da Compra : @CustoTotaldaCompra</p>
+        }
+    }
+
+
+</div>
+
+
+
+
